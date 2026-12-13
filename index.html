@@ -1648,6 +1648,36 @@
       .mobile-float { display: none !important; }
     }
 
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--frost); padding: 6rem 0; }
+    #reviews[hidden] { display: none; }
+    .rv-wrap { position: relative; max-width: 760px; margin: 0 auto; }
+    .rv-viewport { overflow: hidden; touch-action: pan-y; }
+    .rv-track { display: flex; transition: transform 0.6s cubic-bezier(.22,.61,.36,1); }
+    .rv-slide { flex: 0 0 100%; padding: 0 3.5rem; text-align: center; }
+    .rv-stars { color: var(--ember); letter-spacing: 0.25em; font-size: 0.95rem; margin-bottom: 1.4rem; }
+    .rv-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.5; color: var(--slate); }
+    .rv-name { margin-top: 1.6rem; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink); font-weight: 400; }
+    .rv-src { font-size: 0.7rem; color: var(--birch); margin-top: 0.35rem; letter-spacing: 0.05em; }
+    .rv-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--steam);
+      width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: var(--slate); font-size: 1rem; line-height: 1;
+      transition: border-color 0.2s, background 0.2s, color 0.2s; }
+    .rv-arrow:hover { background: var(--ember); border-color: var(--ember); color: #fff; }
+    .rv-prev { left: 0; } .rv-next { right: 0; }
+    .rv-dots { display: flex; justify-content: center; gap: 0.6rem; margin-top: 2.2rem; }
+    .rv-dot { width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0; background: var(--steam); cursor: pointer; transition: background 0.2s, transform 0.2s; }
+    .rv-dot.active { background: var(--ember); transform: scale(1.25); }
+    .rv-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }
+    .rv-actions .btn-outline { color: var(--slate); border-color: var(--slate); }
+    .rv-actions .btn-outline:hover { color: #fff; }
+    .rv-single .rv-arrow, .rv-single .rv-dots { display: none; }
+    @media (max-width: 640px) {
+      #reviews { padding: 4.5rem 0; }
+      .rv-slide { padding: 0 0.5rem; }
+      .rv-arrow { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1748,6 +1778,26 @@
       <p>9 Waves' mission is to make hot and cold therapy accessible and awesome across stunning Cyprus.</p>
       <p>Irish sauna culture has taught us the steam and frost just hit different when the surroundings are next level.</p>
       <p>Join our community and shape where our wood-fired Swedish saunas and SUP-material ice baths pop up. You are fire and ice. You are 9 Waves.</p>
+    </div>
+  </section>
+
+  <!-- ── REVIEWS (fills itself from reviews.json; stays hidden until there is at least one review) ── -->
+  <section id="reviews" hidden>
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Kind Words</span>
+        <h2>What Our 9 Wavers Say</h2>
+      </div>
+      <div class="rv-wrap">
+        <button class="rv-arrow rv-prev" aria-label="Previous review">&#8592;</button>
+        <div class="rv-viewport"><div class="rv-track"></div></div>
+        <button class="rv-arrow rv-next" aria-label="Next review">&#8594;</button>
+        <div class="rv-dots"></div>
+      </div>
+      <div class="rv-actions">
+        <a class="btn-outline" id="rvReadAll" href="#" target="_blank" rel="noopener">Read all on Google</a>
+        <a class="btn-outline" id="rvLeave" href="#" target="_blank" rel="noopener">Leave us a review</a>
+      </div>
     </div>
   </section>
 
@@ -2572,5 +2622,55 @@
       <button class="loc-action-close" onclick="closeLocMenu()">Close</button>
     </div>
   </div>
+  <script>
+  /* ── REVIEWS CAROUSEL ── edit reviews.json to add reviews; set the two links below */
+  (function () {
+    var GOOGLE_REVIEW_LINK  = '';   // "Ask for reviews" link from Google Business Profile, e.g. https://g.page/r/XXXX/review
+    var GOOGLE_PROFILE_LINK = 'https://www.google.com/maps/search/?api=1&query=9%20Waves%20Kahuna%20Surfhouse%20Kiti';
+    var section = document.getElementById('reviews');
+    if (!section) return;
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    fetch('reviews.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
+      var reviews = (data.reviews || data).filter(function (r) { return r && r.text; });
+      if (!reviews.length) return;
+      var track = section.querySelector('.rv-track'), dots = section.querySelector('.rv-dots'), wrap = section.querySelector('.rv-wrap');
+      reviews.forEach(function (r, i) {
+        var stars = Math.max(1, Math.min(5, r.rating || 5)), text = r.text.length > 340 ? r.text.slice(0, 330).replace(/\s+\S*$/, '') + '…' : r.text;
+        track.insertAdjacentHTML('beforeend',
+          '<div class="rv-slide" role="group" aria-label="Review ' + (i + 1) + ' of ' + reviews.length + '">' +
+          '<div class="rv-stars" aria-label="' + stars + ' out of 5 stars">' + '★'.repeat(stars) + '</div>' +
+          '<p class="rv-text">“' + esc(text) + '”</p>' +
+          '<div class="rv-name">' + esc(r.name || 'A 9 Waver') + '</div>' +
+          '<div class="rv-src">' + esc(r.source || 'Google review') + (r.date ? ' · ' + esc(r.date) : '') + '</div></div>');
+        dots.insertAdjacentHTML('beforeend', '<button class="rv-dot" aria-label="Show review ' + (i + 1) + '"></button>');
+      });
+      if (reviews.length === 1) wrap.classList.add('rv-single');
+      var readAll = document.getElementById('rvReadAll'), leave = document.getElementById('rvLeave');
+      readAll.href = GOOGLE_PROFILE_LINK;
+      if (GOOGLE_REVIEW_LINK) leave.href = GOOGLE_REVIEW_LINK; else leave.style.display = 'none';
+      section.hidden = false;
+
+      var idx = 0, n = reviews.length, timer;
+      function go(i) {
+        idx = (i + n) % n;
+        track.style.transform = 'translateX(' + (-100 * idx) + '%)';
+        dots.querySelectorAll('.rv-dot').forEach(function (d, j) { d.classList.toggle('active', j === idx); });
+      }
+      function play() { clearInterval(timer); if (n > 1) timer = setInterval(function () { go(idx + 1); }, 7000); }
+      section.querySelector('.rv-prev').onclick = function () { go(idx - 1); play(); };
+      section.querySelector('.rv-next').onclick = function () { go(idx + 1); play(); };
+      dots.querySelectorAll('.rv-dot').forEach(function (d, j) { d.onclick = function () { go(j); play(); }; });
+      wrap.addEventListener('mouseenter', function () { clearInterval(timer); });
+      wrap.addEventListener('mouseleave', play);
+      var x0 = null;
+      wrap.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; clearInterval(timer); }, { passive: true });
+      wrap.addEventListener('touchend', function (e) {
+        if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); play();
+      });
+      go(0); play();
+    }).catch(function () {});
+  })();
+  </script>
 </body>
 </html>

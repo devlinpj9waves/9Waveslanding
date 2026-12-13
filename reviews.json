@@ -1,0 +1,5 @@
+{
+  "_how_to_add": "Add newest first. Copy one block, fill it in. rating 1-5. The carousel stays hidden while this list is empty.",
+  "_example": { "name": "First name + initial", "rating": 5, "text": "The review text, word for word from Google.", "date": "Dec 2026", "source": "Google review" },
+  "reviews": []
+}
