@@ -1680,7 +1680,26 @@
     }
     /* Pre-order + try-before-you-buy */
     .preorder-box { width:100%; max-width:860px; margin:2.5rem auto 0; background:var(--frost); border-left:3px solid var(--ember); padding:2rem 2rem 1.6rem; }
-    .preorder-box h3 { font-family:'Cormorant Garamond', serif; font-weight:400; font-size:1.7rem; color:var(--slate); margin-bottom:0.8rem; }
+    .preorder-box { padding:0; }
+    .preorder-box summary { list-style:none; cursor:pointer; padding:1.3rem 3.2rem 1.3rem 1.6rem; position:relative; display:block; }
+    .preorder-box summary::-webkit-details-marker { display:none; }
+    .preorder-box summary::after { content:'+'; position:absolute; right:1.4rem; top:50%; transform:translateY(-50%); font-size:1.6rem; font-weight:300; color:var(--ember); line-height:1; }
+    .preorder-box[open] summary::after { content:'\2212'; }
+    .preorder-title { display:block; font-family:'Cormorant Garamond', serif; font-size:1.45rem; color:var(--slate); line-height:1.25; }
+    .preorder-sub { display:block; font-size:0.85rem; color:var(--ink); margin-top:0.3rem; }
+    .preorder-body { padding:0 1.6rem 1.2rem; }
+    /* Mobile: quick buttons + visible menu */
+    .mobile-quick, .nav-cta-mbook { display:none; }
+    @media (max-width: 768px) {
+      .nav-cta-session-book, .nav-cta-book { display:none !important; }
+      .hamburger { margin-left:auto; }
+      nav.sticky .nav-cta-mbook { display:flex; align-self:center; margin-left:auto; margin-right:0.6rem; }
+      .nav-cta-mbook a { font-family:'Jost',sans-serif; font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; text-decoration:none; color:#fff; background:var(--ember); padding:0.5rem 0.8rem; white-space:nowrap; }
+      nav.sticky .nav-cta-mbook + .hamburger { margin-left:0; }
+      .mobile-quick { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.5rem; padding:1rem 1rem 0.2rem; background:var(--snow); }
+      .mobile-quick a { font-family:'Jost',sans-serif; font-size:0.64rem; font-weight:400; letter-spacing:0.08em; white-space:nowrap; text-transform:uppercase; text-decoration:none; text-align:center; padding:0.85rem 0.3rem; border:1px solid var(--slate); color:var(--slate); }
+      .mobile-quick a.primary { background:var(--ember); border-color:var(--ember); color:#fff; }
+    }
     .preorder-box p { font-size:0.95rem; line-height:1.75; color:var(--ink); margin-bottom:0.9rem; }
     .preorder-steps { list-style:none; counter-reset:step; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:1rem; margin:1.4rem 0 1.2rem; }
     .preorder-steps li { counter-increment:step; font-size:0.9rem; line-height:1.6; color:var(--ink); }
@@ -1736,6 +1755,7 @@
       <div class="nav-cta-book">
         <a href="#contact">Join the Community</a>
       </div>
+      <div class="nav-cta-mbook"><a href="https://bookasession.org/9-waves-sauna-and-ice">Book a Session</a></div>
       <button class="hamburger" onclick="openMenu()" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -1748,6 +1768,13 @@
       <a href="#contact">Become a 9-Waver</a>
     </div>
   </section>
+
+  <!-- ── MOBILE QUICK BUTTONS ── -->
+  <div class="mobile-quick">
+    <a class="primary" href="https://bookasession.org/9-waves-sauna-and-ice">Book a Session</a>
+    <a href="#rent">Rent</a>
+    <a href="#shop">Buy</a>
+  </div>
 
   <!-- ── MOBILE MENU ── -->
   <div class="mobile-menu" id="mobileMenu">
@@ -1899,7 +1926,7 @@
           <p class="offer-detail">&euro;150 security deposit, returned on pickup after inspection</p>
           <div class="offer-card-divider"></div>
           <p class="offer-detail">Add an ice bath &mdash; <strong>+&euro;50</strong> <em style="color:var(--birch)">(max 3)</em></p>
-          <p class="offer-detail">Ice bath on its own, with chiller: from <strong>&euro;119</strong></p>
+          <p class="offer-detail">Ice bath on its own: from <strong>&euro;119</strong> <em style="color:var(--birch)">(chiller and delivery arranged case by case)</em></p>
           <p class="offer-detail">Short notice / holiday supplement &mdash; <strong>+&euro;90</strong></p>
           <p class="offer-detail">Discounts are sometimes available for midweek rentals, subject to availability</p>
           <p class="offer-detail">Longer than a week? <strong>DM for pricing</strong></p>
@@ -1951,9 +1978,13 @@
       </div>
 
       <!-- PRE-ORDERS, DEPOSITS, TRY BEFORE YOU BUY -->
-      <div class="preorder-box" id="preorder">
-        <h3>Reserve yours with a deposit</h3>
-        <p>A deposit holds your sauna or ice bath: <strong>&euro;500 for a sauna, &euro;150 for an ice bath.</strong> We order from Bast in batches, so it's simple and low risk.</p>
+      <details class="preorder-box" id="preorder">
+        <summary>
+          <span class="preorder-title">Reservations, deposits &amp; try before you buy</span>
+          <span class="preorder-sub">&euro;500 holds a sauna, &euro;150 an ice bath. Or rent first and 85% comes off.</span>
+        </summary>
+        <div class="preorder-body">
+        <p>A deposit holds your sauna or ice bath: <strong>&euro;500 for a sauna, &euro;150 for an ice bath.</strong> We order in batches, so it's simple and low risk.</p>
         <p>Change your mind before we place the order and you get a full refund. Once the order is placed, your deposit is never lost. Keep it as credit for anything 9 Waves (another model, rentals, ice baths, sessions), pass it to a friend, or get it back once your unit is sold to someone else.</p>
         <ol class="preorder-steps">
           <li><strong>Message us</strong>Send a photo of your space, or tell us who's getting in.</li>
@@ -1962,7 +1993,8 @@
           <li><strong>We set it up with you</strong>We walk you through it, right down to the first burn.</li>
         </ol>
         <p class="preorder-try"><strong>Try before you buy.</strong> Rent first: sauna from &euro;199, ice bath from &euro;119. Buy within 30 days and 85% of your rental comes off the price, for saunas and ice baths. <a href="#rent" style="color:var(--ember);">See rentals</a></p>
-      </div>
+        </div>
+      </details>
 
       <!-- SECOND-HAND / DISCOUNT SAUNA SECTION -->
       <div class="shop-subhead" id="discounteventsauna">
